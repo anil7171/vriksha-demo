@@ -35,8 +35,10 @@
   .langs button.on{background:var(--green);color:#fff}
   nav{display:flex;gap:18px;overflow-x:auto;padding:0 0 10px;font-size:14px;font-weight:600;color:var(--brown);scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
-  nav a{white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
-  nav a:hover{border-color:var(--mustard)}
+  nav a{white-space:nowrap;padding:4px 0;position:relative}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mustard);
+               transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  nav a:hover::after{transform:scaleX(1)}
 
   /* hero */
   .hero{background:radial-gradient(circle at 80% 20%,#fbe6a6 0,transparent 45%),
@@ -120,6 +122,54 @@
     .steps{grid-template-columns:1fr 1fr}
     .trust{grid-template-columns:1fr 1fr}
     th,td{padding:10px;font-size:13px}
+  }
+
+  /* ---------- motion ---------- */
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  .reveal{opacity:0;transform:translateY(26px);
+          transition:opacity .8s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s),box-shadow .4s var(--ease)}
+  .reveal.from-right{transform:translateX(40px) scale(.96)}
+  .reveal.zoom{transform:scale(.9)}
+  .reveal.in{opacity:1;transform:none}
+
+  header{transition:box-shadow .35s var(--ease),background .35s}
+  header.scrolled{box-shadow:0 8px 24px rgba(107,68,35,.13)}
+
+  .btn{transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.13)}
+  .btn:active{transform:scale(.97)}
+  .langs button{transition:background .35s var(--ease),color .35s}
+
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(107,68,35,.15)}
+  .card .pic svg{transition:transform .6s var(--ease)}
+  .card:hover .pic svg{transform:rotate(-7deg) scale(1.07)}
+  .card .pic{transition:filter .4s}
+  .card:hover .pic{filter:saturate(1.15)}
+  .sizes button{transition:background .25s,color .25s,border-color .25s,transform .2s}
+  .sizes button:active{transform:scale(.92)}
+  .price{display:inline-block}
+  .price.bump{animation:bump .5s var(--ease)}
+  @keyframes bump{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+
+  .trust div:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(107,68,35,.1)}
+  .step:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(107,68,35,.1)}
+  .step.in .n{animation:pop .6s var(--ease) both;animation-delay:calc(var(--d,0s) + .25s)}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+  tbody tr{transition:background .25s}
+  tbody tr:hover{background:#fbf6ea}
+
+  /* language switch: fade text out and back in */
+  [data-i],#products{transition:opacity .28s ease}
+  body.fading [data-i],body.fading #products{opacity:0}
+
+  .fab{animation:pulse 2.6s infinite}
+  .fab:hover{transform:scale(1.08)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .fab,.price.bump,.step.in .n{animation:none}
+    *{transition-duration:.01s!important}
   }
 </style>
 </head>
@@ -402,9 +452,9 @@ function bottle(c){
 
 function renderProducts(){
   const box = document.getElementById("products");
-  box.innerHTML = OILS.map(o=>{
+  box.innerHTML = OILS.map((o,n)=>{
     const i = sel[o.id] ?? 0;
-    return `<div class="card">
+    return `<div class="card reveal${productsShown?' in':''}" style="--d:${(n%3)*0.1}s">
       <div class="pic" style="background:${o.bg}">${bottle(o.color)}</div>
       <h3>${o.name[lang]}</h3>
       <div class="use">${o.use[lang]}</div>
@@ -413,17 +463,46 @@ function renderProducts(){
         <a class="btn wa" target="_blank" rel="noopener" href="${wa(T[lang].waItem(o.name[lang], o.sizes[i][0]))}">${T[lang].order}</a></div>
     </div>`;
   }).join("");
+  box.querySelectorAll(".card.reveal:not(.in)").forEach(c=>io && io.observe(c));
 }
 
+// Size change: update the card in place so the price slides in smoothly
 document.getElementById("products").addEventListener("click", e=>{
   const b = e.target.closest("button[data-o]"); if(!b) return;
-  sel[b.dataset.o] = +b.dataset.k; renderProducts();
+  const o = OILS.find(x=>x.id===b.dataset.o), k = +b.dataset.k;
+  if(sel[o.id] === k) return;
+  sel[o.id] = k;
+  const card = b.closest(".card");
+  card.querySelectorAll(".sizes button").forEach(x=>x.classList.toggle("on", x===b));
+  const price = card.querySelector(".price");
+  price.textContent = rupee(o.sizes[k][1]);
+  price.classList.remove("bump"); void price.offsetWidth; price.classList.add("bump");
+  card.querySelector(".buy a").href = wa(T[lang].waItem(o.name[lang], o.sizes[k][0]));
 });
 
+let productsShown = false, firstLang = true;
+const io = ("IntersectionObserver" in window) ? new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    en.target.classList.add("in");
+    if(en.target.classList.contains("card")) productsShown = true;
+    io.unobserve(en.target);
+  });
+},{threshold:.12, rootMargin:"0px 0px -40px 0px"}) : null;
+
 function setLang(l){
+  if(!firstLang && l !== lang){
+    document.body.classList.add("fading");
+    setTimeout(()=>{ applyLang(l); requestAnimationFrame(()=>document.body.classList.remove("fading")); }, 280);
+  } else applyLang(l);
+  firstLang = false;
+}
+
+function applyLang(l){
   lang = l;
   document.documentElement.lang = l;
-  document.body.className = "lang-" + l;
+  document.body.classList.remove("lang-te","lang-hi","lang-en");
+  document.body.classList.add("lang-" + l);
   document.querySelectorAll("[data-i]").forEach(el=>{
     const v = T[l][el.dataset.i]; if(typeof v === "string") el.textContent = v;
   });
@@ -463,6 +542,31 @@ function setLang(l){
   }
   requestAnimationFrame(draw);
 })();
+
+// Scroll reveals: [selector, extra class, stagger step]
+[
+  [".hero .tag","",0], [".hero h1","",0], [".hero .grid > div > p","",0], [".hero .btns","",0],
+  [".hero .grid > svg","from-right",0], [".trust div","zoom",.08],
+  ["section h2","",0], ["section .sub","",0], [".note","",0],
+  [".step","",.1], ["tbody tr","",.07], [".pay","",0], [".cbox","",.12]
+].forEach(([s,cls,step])=>{
+  document.querySelectorAll(s).forEach((el,n)=>{
+    el.classList.add("reveal"); if(cls) el.classList.add(cls);
+    let d = step*n;
+    if(s===".hero h1") d=.1; if(s===".hero .grid > div > p") d=.2; if(s===".hero .btns") d=.3; if(s===".hero .grid > svg") d=.15;
+    el.style.setProperty("--d", d+"s");
+    io ? io.observe(el) : el.classList.add("in");
+  });
+});
+if(!io) productsShown = true;
+// once an element has appeared, drop its delay so hover effects respond instantly
+document.addEventListener("transitionend", e=>{
+  const el = e.target;
+  if(el.classList && el.classList.contains("in") && e.propertyName==="opacity") el.style.setProperty("--d","0s");
+});
+
+const hdr = document.querySelector("header");
+addEventListener("scroll", ()=>hdr.classList.toggle("scrolled", scrollY > 10), {passive:true});
 
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let saved = null; try{ saved = localStorage.getItem("vriksha-lang"); }catch(e){}
