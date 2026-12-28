@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vriksha Traditional Oils · ఎద్దు గానుగ నూనెలు</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2f5d3a; --green-d:#1f4128; --mustard:#e0a526; --mustard-l:#f6dc8f;
+    --brown:#6b4423; --cream:#fbf6ea; --ink:#2b2118; --muted:#7a6a58; --card:#fffdf7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins','Noto Sans Telugu','Noto Sans Devanagari',system-ui,sans-serif;
+       background:var(--cream);color:var(--ink);line-height:1.55}
+  body.lang-te{font-family:'Noto Sans Telugu','Poppins',system-ui,sans-serif}
+  body.lang-hi{font-family:'Noto Sans Devanagari','Poppins',system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(251,246,234,.95);
+         backdrop-filter:blur(6px);border-bottom:1px solid #eadfc6}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{width:40px;height:40px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+  .logo b{display:block;font-size:16px;color:var(--green-d);line-height:1.1}
+  .logo small{font-size:11px;color:var(--muted)}
+  .langs{display:flex;background:#efe5cc;border-radius:999px;padding:3px}
+  .langs button{border:0;background:transparent;padding:6px 10px;border-radius:999px;font:inherit;
+                font-size:13px;font-weight:600;color:var(--brown);cursor:pointer}
+  .langs button.on{background:var(--green);color:#fff}
+  nav{display:flex;gap:18px;overflow-x:auto;padding:0 0 10px;font-size:14px;font-weight:600;color:var(--brown);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+  nav a:hover{border-color:var(--mustard)}
+
+  /* hero */
+  .hero{background:radial-gradient(circle at 80% 20%,#fbe6a6 0,transparent 45%),
+        linear-gradient(160deg,#fff7df 0%,var(--cream) 60%);padding:36px 0 44px}
+  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+  .tag{display:inline-block;background:var(--green);color:#fff;font-size:13px;font-weight:600;
+       padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.2;color:var(--green-d);font-weight:800}
+  .hero p{margin:14px 0 22px;color:var(--muted);font-size:17px;max-width:520px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;
+       font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;justify-content:center}
+  .btn.wa{background:#25d366;color:#fff}
+  .btn.ghost{background:#fff;color:var(--green-d);border:2px solid var(--green)}
+  .hero svg{width:100%;max-width:380px;margin:0 auto;display:block}
+  .beam{transform-origin:200px 170px;animation:spin 9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .drop{animation:drip 2.4s ease-in infinite}
+  @keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{transform:translateY(46px);opacity:1}100%{transform:translateY(52px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.beam,.drop{animation:none}}
+
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+  .trust div{background:#fff;border:1px solid #efe3c7;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:600;color:var(--brown)}
+  .trust span{display:block;font-size:22px}
+
+  section{padding:48px 0}
+  h2{font-size:clamp(24px,4vw,34px);color:var(--green-d);font-weight:800;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:24px}
+
+  /* products */
+  .note{display:inline-block;background:var(--mustard-l);color:var(--brown);font-size:13px;font-weight:600;
+        padding:6px 12px;border-radius:8px;margin-bottom:22px}
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid #efe3c7;border-radius:18px;padding:16px;display:flex;flex-direction:column;
+        box-shadow:0 4px 14px rgba(107,68,35,.06)}
+  .card .pic{height:130px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+  .card h3{font-size:18px;color:var(--ink)}
+  .card .use{font-size:13.5px;color:var(--muted);margin:4px 0 12px;min-height:40px}
+  .sizes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .sizes button{border:1.5px solid #d9c9a3;background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;
+                font-weight:600;color:var(--brown);cursor:pointer}
+  .sizes button.on{border-color:var(--green);background:var(--green);color:#fff}
+  .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+  .price{font-size:22px;font-weight:800;color:var(--green-d)}
+  .buy .btn{padding:9px 14px;font-size:14px}
+
+  /* process */
+  .process{background:#fff;border-top:1px solid #efe3c7;border-bottom:1px solid #efe3c7}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--cream);border-radius:16px;padding:18px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--mustard);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  .step h3{font-size:17px;color:var(--green-d);margin-bottom:4px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* compare */
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #efe3c7;font-size:14.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #f2e8d2}
+  th{background:var(--green);color:#fff;font-weight:700}
+  th.ref{background:#9a8b78}
+  td:first-child{font-weight:600;color:var(--brown)}
+  td.good{color:var(--green-d);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  .pay{margin-top:16px;font-weight:600;color:var(--green-d);font-size:16px}
+
+  /* contact */
+  .contact{background:var(--green-d);color:#f3ecd8}
+  .contact h2{color:#fff}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .cbox{background:rgba(255,255,255,.07);border-radius:16px;padding:18px}
+  .cbox p{margin-bottom:12px}
+  .cbox .btns .btn.ghost{background:transparent;color:#fff;border-color:#f3ecd8}
+  .phones a{display:block;font-size:20px;font-weight:700;color:var(--mustard-l);margin-bottom:6px}
+  footer{background:#173220;color:#b9c7b4;text-align:center;font-size:12.5px;padding:16px}
+
+  .fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;
+       box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30}
+
+  @media (max-width:760px){
+    .hero .grid,.cgrid{grid-template-columns:1fr}
+    .hero svg{max-width:280px}
+    .steps{grid-template-columns:1fr 1fr}
+    .trust{grid-template-columns:1fr 1fr}
+    th,td{padding:10px;font-size:13px}
+  }
+</style>
+</head>
+<body class="lang-te">
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top">
+        <span class="mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11Z" fill="#e0a526"/><path d="M12 22v-7m0 0-3-3m3 3 3-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span><b>Vriksha</b><small data-i="brandTag"></small></span>
+      </a>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="te">తెలుగు</button>
+        <button data-lang="hi">हिंदी</button>
+        <button data-lang="en">English</button>
+      </div>
+    </div>
+    <nav>
+      <a href="#oils" data-i="navOils"></a>
+      <a href="#process" data-i="navProcess"></a>
+      <a href="#why" data-i="navWhy"></a>
+      <a href="#contact" data-i="navContact"></a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="tag" data-i="badge"></span>
+        <h1 data-i="heroTitle"></h1>
+        <p data-i="heroSub"></p>
+        <div class="btns">
+          <a class="btn wa" id="heroWa" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+            <span data-i="orderWa"></span>
+          </a>
+          <a class="btn ghost" href="#oils" data-i="seeOils"></a>
+        </div>
+      </div>
+      <!-- Original illustration: wooden ganuga (mortar + pestle + turning beam) -->
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <ellipse cx="200" cy="300" rx="170" ry="26" fill="#ead9b0"/>
+        <g id="beamBack"></g>
+        <path d="M130 190 L270 190 L250 290 L150 290 Z" fill="#7b4e2b"/>
+        <path d="M130 190 L270 190 L262 210 L138 210 Z" fill="#9b6a3f"/>
+        <ellipse cx="200" cy="190" rx="70" ry="14" fill="#5a3a20"/>
+        <ellipse cx="200" cy="190" rx="56" ry="9" fill="#d8a63a"/>
+        <rect x="190" y="70" width="20" height="125" rx="8" fill="#a8743f"/>
+        <rect x="186" y="62" width="28" height="18" rx="6" fill="#8a5a33"/>
+        <g id="beamFront"></g>
+        <path d="M152 262 h-26 v10 h26z" fill="#5a3a20"/>
+        <g class="drop"><path d="M122 274 c-5 7 -7 10 -7 13 a7 7 0 0 0 14 0 c0-3 -2-6 -7-13z" fill="#e0a526"/></g>
+        <rect x="100" y="318" width="44" height="6" rx="3" fill="#c9b285"/>
+        <circle cx="300" cy="292" r="5" fill="#c8954e"/><circle cx="312" cy="296" r="5" fill="#b9853f"/><circle cx="306" cy="286" r="5" fill="#d6a35a"/>
+        <circle cx="86" cy="292" r="4" fill="#3b2b20"/><circle cx="76" cy="296" r="4" fill="#3b2b20"/><circle cx="82" cy="286" r="4" fill="#e9dcc0"/>
+      </svg>
+    </div>
+    <div class="trust">
+      <div><span>🐂</span><em data-i="t1" style="font-style:normal"></em></div>
+      <div><span>🌿</span><em data-i="t2" style="font-style:normal"></em></div>
+      <div><span>🚫</span><em data-i="t3" style="font-style:normal"></em></div>
+      <div><span>🏡</span><em data-i="t4" style="font-style:normal"></em></div>
+    </div>
+  </div>
+</div>
+
+<section id="oils">
+  <div class="wrap">
+    <h2 data-i="oilsTitle"></h2>
+    <p class="sub" data-i="oilsSub"></p>
+    <span class="note" data-i="sampleNote"></span>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <h2 data-i="procTitle"></h2>
+    <p class="sub" data-i="procSub"></p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i="s1h"></h3><p data-i="s1p"></p></div>
+      <div class="step"><div class="n">2</div><h3 data-i="s2h"></h3><p data-i="s2p"></p></div>
+      <div class="step"><div class="n">3</div><h3 data-i="s3h"></h3><p data-i="s3p"></p></div>
+      <div class="step"><div class="n">4</div><h3 data-i="s4h"></h3><p data-i="s4p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2 data-i="whyTitle"></h2>
+    <p class="sub" data-i="whySub"></p>
+    <table>
+      <thead><tr><th></th><th data-i="colG"></th><th class="ref" data-i="colR"></th></tr></thead>
+      <tbody>
+        <tr><td data-i="r1"></td><td class="good" data-i="r1g"></td><td data-i="r1r"></td></tr>
+        <tr><td data-i="r2"></td><td class="good" data-i="r2g"></td><td data-i="r2r"></td></tr>
+        <tr><td data-i="r3"></td><td class="good" data-i="r3g"></td><td data-i="r3r"></td></tr>
+        <tr><td data-i="r4"></td><td class="good" data-i="r4g"></td><td data-i="r4r"></td></tr>
+        <tr><td data-i="r5"></td><td class="good" data-i="r5g"></td><td data-i="r5r"></td></tr>
+      </tbody>
+    </table>
+    <p class="pay" data-i="payNote"></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 data-i="ctTitle"></h2>
+    <p class="sub" style="color:#cfdcc9" data-i="ctSub"></p>
+    <div class="cgrid">
+      <div class="cbox">
+        <p>📍 <span data-i="address"></span></p>
+        <div class="btns">
+          <a class="btn ghost" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Vriksha+Traditional+Oils+Yacharam+Telangana" data-i="directions"></a>
+        </div>
+      </div>
+      <div class="cbox">
+        <div class="phones">
+          <a href="tel:+918179497177">📞 81794 97177</a>
+          <a href="tel:+919666717737">📞 96667 17737</a>
+        </div>
+        <p style="font-size:14px">✉️ vrikshanatural@gmail.com · Instagram: @vrikshanatural</p>
+        <div class="btns"><a class="btn wa" id="ctWa" target="_blank" rel="noopener" data-i="orderWa"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-i="footer"></footer>
+
+<a class="fab" id="fabWa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+const WA = "918179497177";
+
+const T = {
+  en:{
+    brandTag:"Bull-driven wood-pressed oils",
+    navOils:"Our Oils", navProcess:"Our Process", navWhy:"Why Ganuga?", navContact:"Contact",
+    badge:"100% Chemical Free & Unrefined",
+    heroTitle:"Oil pressed the way our grandparents made it",
+    heroSub:"Slow-pressed in a wooden ganuga turned by our bull. No heat, no chemicals, no refining.",
+    orderWa:"Order on WhatsApp", seeOils:"See our oils",
+    t1:"Bull-driven ganuga", t2:"Natural & unrefined", t3:"No chemicals", t4:"From Yacharam",
+    oilsTitle:"Our Oils", oilsSub:"Pick an oil and size, then order straight on WhatsApp.",
+    sampleNote:"Sample prices for this demo — final prices to be confirmed",
+    order:"Order",
+    procTitle:"How we press our oil", procSub:"The same slow method used in villages for generations.",
+    s1h:"Choose the seeds", s1p:"Hand-picked, sun-dried seeds.",
+    s2h:"Bull-driven ganuga", s2p:"The wooden pestle turns slowly, so the oil stays cool.",
+    s3h:"Natural settling", s3p:"Left to settle and filtered through cloth. No chemicals.",
+    s4h:"Fresh to you", s4p:"Bottled fresh and delivered to your home.",
+    whyTitle:"Why does ganuga oil cost more?", whySub:"Here is how it compares with refined oil.",
+    colG:"Ganuga oil", colR:"Refined oil",
+    r1:"Pressing speed", r1g:"Slow, about 12–15 turns a minute", r1r:"Fast industrial machines",
+    r2:"Heat", r2g:"Oil stays cool", r2r:"Very high heat",
+    r3:"Chemicals", r3g:"None", r3r:"Solvents, bleaching, deodorising",
+    r4:"Taste & aroma", r4g:"Natural", r4r:"Mostly removed",
+    r5:"Oil per kg of seed", r5g:"Less", r5r:"More (pulled out with solvents)",
+    payNote:"You pay a little more for oil that is pure and close to nature.",
+    ctTitle:"Visit or call us", ctSub:"Come and see the ganuga working, or order by phone.",
+    address:"Beside DSR Function Hall, Yacharam Main Road, next to Yacharam Police Station, Yacharam, Telangana 508266",
+    directions:"Get directions",
+    footer:"© Vriksha Traditional Oils · Demo website design",
+    waHi:"Hello, I'd like to order oil from Vriksha.",
+    waItem:(o,s)=>`Hello, I'd like to order ${o} (${s}).`
+  },
+  te:{
+    brandTag:"ఎద్దు గానుగ నూనెలు",
+    navOils:"మా నూనెలు", navProcess:"మా విధానం", navWhy:"గానుగ ఎందుకు?", navContact:"సంప్రదించండి",
+    badge:"100% రసాయన రహితం & అన్‌రిఫైన్డ్",
+    heroTitle:"మన పూర్వీకుల పద్ధతిలో తీసిన స్వచ్ఛమైన నూనె",
+    heroSub:"మా ఎద్దు తిప్పే చెక్క గానుగలో నెమ్మదిగా తీసిన నూనె. వేడి లేదు, రసాయనాలు లేవు, రిఫైనింగ్ లేదు.",
+    orderWa:"వాట్సాప్‌లో ఆర్డర్ చేయండి", seeOils:"నూనెలు చూడండి",
+    t1:"ఎద్దు గానుగ", t2:"సహజం & అన్‌రిఫైన్డ్", t3:"రసాయనాలు లేవు", t4:"యాచారం నుండి",
+    oilsTitle:"మా నూనెలు", oilsSub:"నూనె, పరిమాణం ఎంచుకుని నేరుగా వాట్సాప్‌లో ఆర్డర్ చేయండి.",
+    sampleNote:"ఇవి నమూనా ధరలు మాత్రమే — అసలు ధరలు తర్వాత నిర్ధారిస్తాం",
+    order:"ఆర్డర్",
+    procTitle:"మేము నూనె ఎలా తీస్తాం", procSub:"తరతరాలుగా పల్లెల్లో వాడుతున్న అదే నెమ్మది పద్ధతి.",
+    s1h:"గింజల ఎంపిక", s1p:"చేతితో ఎంచుకుని ఎండబెట్టిన గింజలు.",
+    s2h:"ఎద్దు గానుగ", s2p:"చెక్క రోకలి నెమ్మదిగా తిరుగుతుంది, నూనె చల్లగానే ఉంటుంది.",
+    s3h:"సహజంగా తేర్చడం", s3p:"తేరనిచ్చి గుడ్డతో వడకడతాం. రసాయనాలు లేవు.",
+    s4h:"తాజాగా మీకు", s4p:"తాజాగా సీసాల్లో నింపి మీ ఇంటికి అందిస్తాం.",
+    whyTitle:"గానుగ నూనె ధర ఎందుకు ఎక్కువ?", whySub:"రిఫైన్డ్ నూనెతో పోలిక ఇదిగో.",
+    colG:"గానుగ నూనె", colR:"రిఫైన్డ్ నూనె",
+    r1:"తిరిగే వేగం", r1g:"నెమ్మదిగా, నిమిషానికి 12–15 చుట్లు", r1r:"వేగంగా తిరిగే యంత్రాలు",
+    r2:"వేడి", r2g:"నూనె చల్లగానే ఉంటుంది", r2r:"చాలా ఎక్కువ వేడి",
+    r3:"రసాయనాలు", r3g:"ఏమీ లేవు", r3r:"ద్రావకాలు, బ్లీచింగ్, వాసన తొలగింపు",
+    r4:"రుచి & వాసన", r4g:"సహజమైనవి", r4r:"చాలావరకు పోతాయి",
+    r5:"కిలో గింజలకు నూనె", r5g:"తక్కువ", r5r:"ఎక్కువ (ద్రావకాలతో తీస్తారు)",
+    payNote:"కొంచెం ఎక్కువ ధరకు, స్వచ్ఛమైన సహజ నూనె మీ సొంతం.",
+    ctTitle:"మమ్మల్ని సందర్శించండి లేదా కాల్ చేయండి", ctSub:"గానుగ పనిచేయడం స్వయంగా చూడండి, లేదా ఫోన్‌లో ఆర్డర్ చేయండి.",
+    address:"DSR ఫంక్షన్ హాల్ పక్కన, యాచారం మెయిన్ రోడ్, యాచారం పోలీస్ స్టేషన్ పక్కన, యాచారం, తెలంగాణ 508266",
+    directions:"దారి చూడండి",
+    footer:"© Vriksha Traditional Oils · డెమో వెబ్‌సైట్ డిజైన్",
+    waHi:"నమస్కారం, నాకు వృక్ష నూనె ఆర్డర్ చేయాలి.",
+    waItem:(o,s)=>`నమస్కారం, నాకు ${o} (${s}) కావాలి.`
+  },
+  hi:{
+    brandTag:"बैल घानी के तेल",
+    navOils:"हमारे तेल", navProcess:"हमारी प्रक्रिया", navWhy:"घानी क्यों?", navContact:"संपर्क करें",
+    badge:"100% केमिकल-मुक्त और अनरिफाइंड",
+    heroTitle:"पुरखों के तरीके से निकाला गया शुद्ध तेल",
+    heroSub:"हमारे बैल से चलने वाली लकड़ी की घानी में धीरे-धीरे निकाला गया तेल। न गर्मी, न केमिकल, न रिफाइनिंग।",
+    orderWa:"व्हाट्सऐप पर ऑर्डर करें", seeOils:"तेल देखें",
+    t1:"बैल घानी", t2:"प्राकृतिक और अनरिफाइंड", t3:"कोई केमिकल नहीं", t4:"याचारम से",
+    oilsTitle:"हमारे तेल", oilsSub:"तेल और साइज़ चुनें, फिर सीधे व्हाट्सऐप पर ऑर्डर करें।",
+    sampleNote:"ये केवल नमूना कीमतें हैं — असली कीमतें बाद में तय होंगी",
+    order:"ऑर्डर",
+    procTitle:"हम तेल कैसे निकालते हैं", procSub:"वही धीमा तरीका जो गाँवों में पीढ़ियों से चलता आ रहा है।",
+    s1h:"बीजों का चयन", s1p:"हाथ से चुने और धूप में सुखाए बीज।",
+    s2h:"बैल घानी", s2p:"लकड़ी का मूसल धीरे घूमता है, इसलिए तेल ठंडा रहता है।",
+    s3h:"प्राकृतिक छनाई", s3p:"तेल को बैठने देकर कपड़े से छानते हैं। कोई केमिकल नहीं।",
+    s4h:"ताज़ा आप तक", s4p:"ताज़ा बोतल में भरकर आपके घर पहुँचाते हैं।",
+    whyTitle:"घानी का तेल महंगा क्यों होता है?", whySub:"रिफाइंड तेल से तुलना देखिए।",
+    colG:"घानी का तेल", colR:"रिफाइंड तेल",
+    r1:"घूमने की गति", r1g:"धीमी, लगभग 12–15 चक्कर प्रति मिनट", r1r:"तेज़ औद्योगिक मशीनें",
+    r2:"गर्मी", r2g:"तेल ठंडा रहता है", r2r:"बहुत ज़्यादा गर्मी",
+    r3:"केमिकल", r3g:"कोई नहीं", r3r:"सॉल्वेंट, ब्लीचिंग, गंध हटाना",
+    r4:"स्वाद और खुशबू", r4g:"प्राकृतिक", r4r:"ज़्यादातर खत्म",
+    r5:"प्रति किलो बीज से तेल", r5g:"कम", r5r:"ज़्यादा (सॉल्वेंट से निकाला जाता है)",
+    payNote:"थोड़ी ज़्यादा कीमत में, शुद्ध और प्राकृतिक तेल।",
+    ctTitle:"हमसे मिलें या कॉल करें", ctSub:"घानी को चलते हुए खुद देखें, या फ़ोन पर ऑर्डर करें।",
+    address:"DSR फंक्शन हॉल के पास, याचारम मेन रोड, याचारम पुलिस स्टेशन के बगल में, याचारम, तेलंगाना 508266",
+    directions:"रास्ता देखें",
+    footer:"© Vriksha Traditional Oils · डेमो वेबसाइट डिज़ाइन",
+    waHi:"नमस्ते, मुझे वृक्ष से तेल ऑर्डर करना है।",
+    waItem:(o,s)=>`नमस्ते, मुझे ${o} (${s}) चाहिए।`
+  }
+};
+
+// Sample prices only — replace with the mill's real prices
+const OILS = [
+  {id:"groundnut", color:"#e9b94a", bg:"#fbecc4",
+   name:{en:"Groundnut Oil",te:"వేరుశెనగ నూనె",hi:"मूंगफली का तेल"},
+   use:{en:"Everyday cooking, frying and pickles",te:"రోజువారీ వంట, వేపుళ్లు, పచ్చళ్లకు",hi:"रोज़ का खाना, तलना और अचार"},
+   sizes:[["1 L",380],["5 L",1850],["15 L",5400]]},
+  {id:"sesame", color:"#b9853a", bg:"#f1dfc0",
+   name:{en:"Sesame Oil",te:"నువ్వుల నూనె",hi:"तिल का तेल"},
+   use:{en:"Tempering, pickles and oil massage",te:"తాలింపు, పచ్చళ్లు, నూనె మర్దనకు",hi:"तड़का, अचार और तेल मालिश"},
+   sizes:[["1 L",520],["5 L",2550]]},
+  {id:"coconut", color:"#f3efe0", bg:"#e5f0e2",
+   name:{en:"Coconut Oil",te:"కొబ్బరి నూనె",hi:"नारियल का तेल"},
+   use:{en:"Cooking, hair and skin care",te:"వంట, జుట్టు, చర్మ సంరక్షణకు",hi:"खाना पकाने, बालों और त्वचा के लिए"},
+   sizes:[["1 L",480],["5 L",2350]]},
+  {id:"safflower", color:"#efc45a", bg:"#fde3cf",
+   name:{en:"Safflower Oil",te:"కుసుమ నూనె",hi:"कुसुम का तेल"},
+   use:{en:"Light cooking with a mild taste",te:"తేలికపాటి వంటకు, సౌమ్యమైన రుచి",hi:"हल्का खाना, हल्का स्वाद"},
+   sizes:[["1 L",420],["5 L",2050]]},
+  {id:"sunflower", color:"#f2cf4b", bg:"#fff1b8",
+   name:{en:"Sunflower Oil",te:"పొద్దుతిరుగుడు నూనె",hi:"सूरजमुखी का तेल"},
+   use:{en:"Light, all-purpose cooking oil",te:"అన్ని రకాల వంటకు తేలికైన నూనె",hi:"हर तरह के खाने के लिए हल्का तेल"},
+   sizes:[["1 L",360],["5 L",1750]]},
+  {id:"almond", color:"#e8c77a", bg:"#f3e2d0",
+   name:{en:"Almond Oil",te:"బాదం నూనె",hi:"बादाम का तेल"},
+   use:{en:"Hair, skin and baby massage",te:"జుట్టు, చర్మం, పిల్లల మర్దనకు",hi:"बालों, त्वचा और बच्चों की मालिश के लिए"},
+   sizes:[["100 ml",350],["250 ml",800]]}
+];
+
+let lang = "te";
+const sel = {};
+const wa = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+
+function bottle(c){
+  return `<svg width="70" height="110" viewBox="0 0 70 110"><rect x="27" y="2" width="16" height="10" rx="3" fill="#2f5d3a"/>
+  <path d="M29 12h12v12c8 6 14 14 14 26v48a10 10 0 0 1-10 10H25a10 10 0 0 1-10-10V50c0-12 6-20 14-26Z" fill="#fff" stroke="#d9c9a3" stroke-width="2"/>
+  <path d="M17 60h36v38a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8Z" fill="${c}"/>
+  <rect x="20" y="66" width="30" height="20" rx="3" fill="#fffdf7" opacity=".92"/><path d="M35 70c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8Z" fill="#2f5d3a"/></svg>`;
+}
+
+function renderProducts(){
+  const box = document.getElementById("products");
+  box.innerHTML = OILS.map(o=>{
+    const i = sel[o.id] ?? 0;
+    return `<div class="card">
+      <div class="pic" style="background:${o.bg}">${bottle(o.color)}</div>
+      <h3>${o.name[lang]}</h3>
+      <div class="use">${o.use[lang]}</div>
+      <div class="sizes">${o.sizes.map((s,k)=>`<button class="${k===i?'on':''}" data-o="${o.id}" data-k="${k}">${s[0]}</button>`).join("")}</div>
+      <div class="buy"><span class="price">${rupee(o.sizes[i][1])}</span>
+        <a class="btn wa" target="_blank" rel="noopener" href="${wa(T[lang].waItem(o.name[lang], o.sizes[i][0]))}">${T[lang].order}</a></div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("products").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-o]"); if(!b) return;
+  sel[b.dataset.o] = +b.dataset.k; renderProducts();
+});
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.body.className = "lang-" + l;
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const v = T[l][el.dataset.i]; if(typeof v === "string") el.textContent = v;
+  });
+  document.querySelector("#heroWa span").textContent = T[l].orderWa;
+  ["heroWa","ctWa","fabWa"].forEach(id=>document.getElementById(id).href = wa(T[l].waHi));
+  document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
+  renderProducts();
+  try{ localStorage.setItem("vriksha-lang", l); }catch(e){}
+}
+
+// Ganuga beam: outer end travels on an oval that matches the ground, drawn behind
+// the mortar on the far side and in front of it on the near side.
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const back = document.getElementById("beamBack"), front = document.getElementById("beamFront");
+  const g = document.createElementNS(NS,"g");
+  const beam = document.createElementNS(NS,"line");
+  beam.setAttribute("stroke","#8a5a33"); beam.setAttribute("stroke-linecap","round");
+  const knob = document.createElementNS(NS,"circle"); knob.setAttribute("fill","#e0a526");
+  const shadow = document.createElementNS(NS,"ellipse"); shadow.setAttribute("fill","rgba(90,58,32,.18)");
+  g.append(beam, knob);
+  back.parentNode.insertBefore(shadow, back);
+  const PX=200, PY=150, CX=200, CY=262, RX=165, RY=30;   // pivot on pestle; oval for the far end
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(t){
+    const a = reduce ? 0.9 : t/1000 * (2*Math.PI/9);        // one turn every 9 s
+    const x = CX + RX*Math.cos(a), y = CY + RY*Math.sin(a);
+    const depth = (Math.sin(a)+1)/2;                          // 0 = far, 1 = near
+    beam.setAttribute("x1",PX); beam.setAttribute("y1",PY);
+    beam.setAttribute("x2",x);  beam.setAttribute("y2",y);
+    beam.setAttribute("stroke-width", 9 + 5*depth);
+    knob.setAttribute("cx",x); knob.setAttribute("cy",y); knob.setAttribute("r", 8 + 5*depth);
+    shadow.setAttribute("cx",x); shadow.setAttribute("cy",300 + 24*Math.sin(a));
+    shadow.setAttribute("rx",14 + 6*depth); shadow.setAttribute("ry",4 + 2*depth);
+    (Math.sin(a) > 0 ? front : back).appendChild(g);
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let saved = null; try{ saved = localStorage.getItem("vriksha-lang"); }catch(e){}
+setLang(T[saved] ? saved : "te");
+</script>
+</body>
+</html>
